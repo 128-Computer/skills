@@ -1,6 +1,6 @@
 ---
 name: strudel-producer
-description: Write, revise or finish original music in Strudel and 128.computer. Use for song briefs, agent setup, turning references into a track, revising a draft, or coordinating sample, arrangement, mix and native listening work.
+description: Write, revise or finish original music in Strudel and 128.computer. Use for song briefs, agent setup, turning references into a track, revising a draft, or coordinating sample, arrangement, mix and listening work. Produce by ear.
 ---
 
 # Produce a song in 128.computer
@@ -19,14 +19,14 @@ Before a major revision, optionally name the current take. For the open folder s
 
 ## Run the relevant passes
 
-Before rendering an evaluated draft in 128.computer, run `await studio.analyze()` when available. In folder mode with the intended folder song open, append `analyze` plus a newline to `.128/commands.jsonl`. Check the matching result and slug in `.128/studio.json` under `commands.recent`. Use the [score checks](../strudel-arrangement/SKILL.md) to choose bars to hear. Run `await studio.conflicts()` for likely mud and drum smears. Revise unintended collisions one at a time, then render, compare at matched loudness and listen natively.
+Work by ear. Render, listen in 30–60 second chunks, and fix what you hear. Reach for `await studio.analyze()`, `await studio.conflicts()` or `await studio.drums()` when a specific question needs numbers, such as which parts are smearing or whether a fill matches its cues. The [score checks](../strudel-arrangement/SKILL.md) can also point you to bars worth hearing.
 
-1. [Listen](../strudel-listen/SKILL.md) to the current song and exact [reference](../strudel-reference/SKILL.md) through native audio input. GPT-6.3 must receive actual audio. Write a timestamped observation before measuring. Translate one relationship into a fresh musical idea.
+1. [Listen](../strudel-listen/SKILL.md) to the current song and the exact [reference](../strudel-reference/SKILL.md) through native audio. Write what you hear, with timestamps, before measuring anything. Turn one thing you love about the reference into a fresh idea.
 2. [Hunt samples](../strudel-samples/SKILL.md) by musical role. Hear the incumbent and alternatives against the same backing.
 3. [Arrange](../strudel-arrangement/SKILL.md) a short passage across a transition. Map pulse, bass, foreground, answer and what you hold back. Preserve a thread through the seam. Make the second return reveal something new.
 4. [Mix](../strudel-mix/SKILL.md) the exposed and busiest phrases. Test one change on a fixed backing. Check transients inside breaks, note releases, headroom and mono. Compare complete versions at matched levels. For a whole-song change, use [Mastering](../strudel-mastering/SKILL.md) and check the same passage at equal loudness.
 5. Check the drummer on the fastest fill. Tag each custom cut with `drum`. For several strokes in one sample use `{drum: 'kick', drumSteps: ['kick', 'hat', 'snare', null]}` with up to 32 equal subdivisions. For a roll of separate notes tag each hit with `drumRoll: i` starting at zero per fill. Review `await studio.drums()` without rendering or inspect `(await studio.listen()).drums` when available. Check flagged bars, known drum tracks with no recognized hits and the longest roll against the actual performance.
-6. Verify a clean load and an export. `await studio.listen()` reports measurements and scheduled cues. Feed the actual WAV to the model and hear the complete final version, including the tail. If audio is unavailable, state the limitation and continue useful work. Never invent a listening pass.
+6. Verify a clean load and an export, then hear the final version end to end, including the tail. If audio isn't available, say so and keep working. Never invent a listening pass.
 
 To share when asked, push the song to a public GitHub repository or gist and give the person `https://128.computer/gh/<owner>/<repo>/<branch>/<path>.js` or `https://128.computer/gist/<id>`; put its audio beside it and load it from `raw.githubusercontent.com`. For the community page, open a pull request to `128-Computer/community` with `songs/<slug>/song.js` and follow its CONTRIBUTING.md. See [sharing](https://128.computer/guide#agent-share).
 

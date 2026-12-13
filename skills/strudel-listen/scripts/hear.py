@@ -22,7 +22,7 @@ def audit(duration, heard):
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('file',type=Path)
 p.add_argument('--start',type=float,default=0)
-p.add_argument('--seconds',type=float,default=12)
+p.add_argument('--seconds',type=float,default=45)
 p.add_argument('--db',type=float,default=0,help='Playback trim only, zero or negative')
 p.add_argument('--channel',choices=['mono','left','right','stereo'],default='mono')
 p.add_argument('--plan',action='store_true')

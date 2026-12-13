@@ -9,7 +9,7 @@ Ask what should survive the pass. If the brief is “make it better”, pick one
 
 ## Find the problem
 
-1. Use [Listen](../strudel-listen/SKILL.md) to hear the actual audio. Give GPT-6.3 native audio of the exposed part, the busiest return and the transition between them. Write down the bars and what you hear. If audio is unavailable, report measurements only and leave the listening verdict open.
+1. Use [Listen](../strudel-listen/SKILL.md) to hear the actual audio. Give your model native audio of the exposed part, the busiest return and the transition between them. Write down the bars and what you hear. If audio is unavailable, report measurements only and leave the listening verdict open.
 2. If the piano disappears only under a vocal, or two breaks double the kick, use [Mix](../strudel-mix/SKILL.md) on those parts first. Check pre-limit peaks. Leave headroom before the master.
 3. Read the current `master()` call, including any computed values. Keep existing intent. Choose **Mix → Master → FX** for live editing or change one standalone call in the song setup. Never stack calls.
 

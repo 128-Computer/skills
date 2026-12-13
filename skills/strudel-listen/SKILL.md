@@ -1,26 +1,62 @@
 ---
 name: strudel-listen
-description: Hear and review actual music through GPT-6.3 native audio input, check coverage and level-match revisions in Codex. Use for Strudel references, samples, exports, mix criticism and listening comparisons.
+description: Hear Strudel songs, references and samples through the model's native audio input and make production decisions by ear. Use for reviewing a draft, auditioning samples, comparing revisions and checking an export.
 ---
 
-# Listen on the model input
+# Listen by ear
 
-Use GPT-6.3 native audio for this workflow. Send actual decoded audio into the model. No speaker playback unless requested. A waveform, transcript, rendered file, successful tool exit or coverage plan alone cannot establish listening. Keep the first reaction separate from later measurements.
+Produce by ear. Send real audio into your model's native audio input and react to what you hear: the groove, the hook, what carries each section, what feels wrong. Meters and score checks support specific decisions. They don't replace listening. Never play through speakers unless asked, and never claim to have heard audio that didn't reach you.
 
-## From the website
+## Get the audio
 
-In an authorized tab that allows JavaScript, `await studio.listen()` reports levels. To hear the song, obtain the WAV Blob via `await studio.audio('wav')` and use the host's supported audio attachment or capture tool. If the tab cannot transfer audio, use a WAV from the song's download menu. In chat, review an attached recording if the model accepts audio. Never send a private file to a third-party audio service without consent.
+- **Browser:** `await studio.audio('wav')` renders the open song offline. Pass the Blob to your host's audio input. If the tab can't hand over audio, use a WAV from the song's download menu.
+- **Local checkout:** `pnpm render <slug> --from 9 --to 24` renders bars to a file.
+- **Any file:** `python3 scripts/hear.py FILE --start 30 --seconds 45` prints a base64 WAV (24 kHz mono by default) for hosts that take audio as data. Use `--channel stereo` when width or phase matters. In a Codex host, see [the helper](#codex-helper).
+- **Chat:** review attached recordings directly.
 
-Report e.g. “Mix B, 0:28–0:42 heard. At 0:31 the rim becomes a second snare. Shortened it and replayed the transition. The outro remains unheard.” Only record what actually reached the model. A native audio review is required with GPT-6.3 even if tools can measure loudness.
+Never send a private file to a third-party service without consent.
 
-## Local files in Codex
+## How to listen
 
-Only in a Codex host with functions.exec, store, load and audio, replace the example path and set `dir` to the absolute directory containing this SKILL.md. Store the helper once per session. In a new call invoke `await eval(load("hear128"))("/absolute/file.wav", 0, 12)`. Use one clip per call if the client omits multiple clips. The script uses ffmpeg and ffprobe and writes no audio to disk.
+- **Default to 30–60 second chunks.** That's long enough to feel a section and its transition. Walk a whole song in consecutive chunks with a little overlap.
+- **Go short for detail.** Use 5–15 seconds with a bar of lead-in to judge a fill, a seam, a release or a revision you just made.
+- **Batch sample auditions into one clip.** Don't send each candidate separately. Write a short audition pattern that plays the candidates one after another, ideally over the same backing, and render it once:
+
+  ```js
+  setcpm(120/4)
+  $: s("<kick_a kick_b kick_c kick_d>").gain(.9)          // one candidate per bar
+  $: s("hh*8").gain(.3)                                    // fixed backing for context
+  ```
+
+  Then say which bar won and why.
+- **React first, then fix.** Write what you heard with timestamps before you change anything, for example "0:31: the rim turns into a second snare and crowds the vocal chop." After an edit, re-hear just that passage, then the transition around it.
+- **Compare revisions at matched loudness** in back-to-back clips, so louder doesn't win by default.
+- **Hear the final export end to end** before you hand it off, including the tail.
+
+## When to measure
+
+Use numbers for a specific production or mixing question, not as a routine:
+
+- clipping or headroom: `await studio.listen()` (peak, RMS per bar, silent bars, `preMaster`)
+- two parts fighting: `await studio.conflicts()`
+- drum hits and rolls: `await studio.drums()`
+- matching loudness for an A/B: `ffmpeg -hide_banner -i FILE -af ebur128=peak=true -f null -`, then trim the louder clip with `hear.py --db`
+- content above 12 kHz: inspect a full-rate render
+
+A measurement tells you where to listen. The decision is made by ear.
+
+## Report
+
+Say what you heard, at which timestamps, and what changed. Name anything you didn't hear, such as "outro unheard", rather than implying full coverage. If native audio isn't available, say so, keep making useful edits, and mark the work unheard.
+
+## Codex helper {#codex-helper}
+
+In a Codex host with `functions.exec`, `store`, `load` and `audio`, set `dir` to the absolute folder holding this file, store the helper once, then call `await eval(load("hear128"))("/absolute/file.wav", 30, 45)`.
 
 ```js
 const dir = "/absolute/path/to/strudel-listen"
 store("hearDir128",dir)
-store("hear128",String(async (file,start=0,seconds=12,db=0,channel="mono")=>{
+store("hear128",String(async (file,start=0,seconds=45,db=0,channel="mono")=>{
   const q = s => "'"+String(s).replaceAll("'","'\\''")+"'"
   const args = ["python3",load("hearDir128")+"/scripts/hear.py",file,"--start",start,"--seconds",seconds,"--db",db,"--channel",channel]
   const r = await tools.exec_command({cmd:args.map(q).join(" "),max_output_tokens:2300000})
@@ -29,11 +65,4 @@ store("hear128",String(async (file,start=0,seconds=12,db=0,channel="mono")=>{
 }))
 ```
 
-Verify the audio arrived. If omitted, halve duration and retry in mono. The preview is 24 kHz. Check `left` and `right` separately or `stereo` when phase, space or fold-down matters. Inspect full-rate renders for issues above the preview bandwidth. If native input remains unavailable, mark review incomplete, name the unheard material and continue any useful analysis. Never invent hearing.
-
-## Coverage and decisions
-
-- Run `python3 scripts/hear.py FILE --plan --seconds 12` from this folder. Hear consecutive overlapping passages in order. Longer clips work where the host supports them. For every received clip append its actual [start,end] seconds to a per-version JSON array in work. Use `--log heard.json` to find uncovered intervals. Include the tail. Keep qualitative notes separately. Start a new log if the mix changes. A log is self-reported.
-- First describe the sound that owns the passage, whether you can anticipate the beat through the seam and what you expect next. Replay anomalies with extra lead-in and through the decay. Hear shortlisted sources solo and in context. For references, say which passages were available.
-- For complete A/B mixes measure each aligned passage with `ffmpeg -hide_banner -ss START -t LENGTH -i FILE -af ebur128=peak=true -f null -`. Use the final integrated I in LUFS. Trim only the louder preview by quieter I minus louder I in dB with the fourth helper argument. Check for silence and match by ear. Reverse order on a second pass. For a changed instrument keep the rest of the band at fixed gain instead. Do not master the files to the comparison level. A `studio.checkConflict` measurement says where two parts compete. It is not a listening result.
-- Hear the final export end to end. Check the delivered codec against that mix at exposed transients, densest returns, seams and tail. Check seek/restart and the actual studio for omissions. Give timestamped findings, file versions and exact coverage. If checking app audio via a system capture, isolate the music and avoid unrelated audio. Respect the user’s mute and volume settings.
+If a clip doesn't arrive, halve its length and retry.
