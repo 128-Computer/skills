@@ -16,7 +16,14 @@ Agent skills for making music in [128.computer](https://128.computer), the free 
 
 For a local song folder, choose **Create AGENTS.md** when connecting it in the studio, or copy [AGENTS.md](AGENTS.md) into the folder if it has no instructions yet. Installing skills is a separate, optional step.
 
-Copy the folders in `skills/` into your agent's skills directory, for example `~/.claude/skills/` or `~/.codex/skills/`, then start a new session and ask for `strudel-producer`. Agents without skill support can read `skills/strudel-producer/SKILL.md` directly.
+Install them with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add 128-Computer/skills            # pick skills for this project
+npx skills add 128-Computer/skills -g --all   # all seven, for every project
+```
+
+Or copy the folders in `skills/` into your agent's skills directory, for example `~/.claude/skills/` or `~/.codex/skills/`, then start a new session and ask for `strudel-producer`. Agents without skill support can read `skills/strudel-producer/SKILL.md` directly.
 
 Some skills include optional scripts. Listening clips use Python 3, ffmpeg and ffprobe; phrase analysis adds NumPy and SciPy; the score checker uses Node and runs the song, so only point it at code you trust. Read scripts before running them.
 
