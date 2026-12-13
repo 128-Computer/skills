@@ -1,6 +1,6 @@
 # 128.computer skills
 
-Agent skills for making music in [128.computer](https://128.computer), the free studio where songs are Strudel code and you bring your own AI.
+Agent skills for making music in [128.computer](https://128.computer), the free app where songs are Strudel code and you bring your own AI.
 
 | Skill | Use it to |
 |---|---|
@@ -14,13 +14,13 @@ Agent skills for making music in [128.computer](https://128.computer), the free 
 
 ## Find sounds and syntax
 
-With permission to run JavaScript in the studio tab, start with `await studio.ready()`. Search `studio.instruments("electric guitar")` or `studio.methods("filter")`, then inspect a specific call with `studio.describe("lpf")`. Use `await studio.preview(key)` for a silent WAV preview. Check `studio.capabilities()` for devices, visual tools and export limits.
+With permission to run JavaScript in the 128 Computer tab, start with `await oneTwentyEight.ready()`. Search `oneTwentyEight.instruments("electric guitar")` or `oneTwentyEight.methods("filter")`, then inspect a specific call with `oneTwentyEight.describe("lpf")`. Use `await oneTwentyEight.preview(key)` for a silent WAV preview. Check `oneTwentyEight.capabilities()` for devices, visual tools and export limits.
 
-With folder access, follow [AGENTS.md](AGENTS.md) and append `capabilities` to the command log. Without a running studio, read the [installed Strudel reference](https://128.computer/strudel-reference.json) and [sound calls](https://128.computer/sounds.txt).
+With folder access, follow [AGENTS.md](AGENTS.md) and append `capabilities` to the command log. Without 128 Computer open, read the [installed Strudel reference](https://128.computer/strudel-reference.json) and [sound calls](https://128.computer/sounds.txt).
 
 ## Install
 
-For a local song folder, choose **Create AGENTS.md** when connecting it in the studio, or copy [AGENTS.md](AGENTS.md) into the folder if it has no instructions yet. Installing skills is a separate, optional step.
+For a local song folder, choose **Create AGENTS.md** when connecting it in 128 Computer, or copy [AGENTS.md](AGENTS.md) into the folder if it has no instructions yet. Installing skills is a separate, optional step.
 
 Install them with the [skills CLI](https://github.com/vercel-labs/skills):
 
