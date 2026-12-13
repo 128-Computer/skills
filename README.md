@@ -2,9 +2,15 @@
 
 Agent skills for making music in [128.computer](https://128.computer), the free app where songs are Strudel code and you bring your own AI.
 
+## Start here
+
+People can [set up an agent](https://128.computer/guide/agent). Give your agent [SKILL.md](https://128.computer/SKILL.md) and a musical idea. With these skills installed, use [Producer](skills/strudel-producer/SKILL.md) for a song or one specialist for a focused task.
+
+An agent with access to your music folder can write the first draft and open its setup link. A remote chat can use [128 Computer MCP](https://128.computer/guide/agent#remote-mcp). Call `get_started`, then `create_song` for a new browser song or `connect_studio` for an open one. No install or GitHub account is required to make music.
+
 | Skill | Use it to |
 |---|---|
-| `strudel-producer` | Write, revise or finish a song. Start here: it routes to the others. |
+| `strudel-producer` | Write, revise or finish a whole song. |
 | `strudel-arrangement` | Shape a song's sections, motifs and momentum. |
 | `strudel-samples` | Find, audition, adapt and credit recordings. |
 | `strudel-mix` | Diagnose and balance a mix from stems and phrase measurements. |
