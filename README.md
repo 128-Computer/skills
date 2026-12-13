@@ -1,0 +1,29 @@
+# 128.computer skills
+
+Agent skills for making music in [128.computer](https://128.computer), the free studio where songs are Strudel code and you bring your own AI.
+
+| Skill | Use it to |
+|---|---|
+| `strudel-producer` | Write, revise or finish a song. Start here: it routes to the others. |
+| `strudel-arrangement` | Shape a song's sections, motifs and momentum. |
+| `strudel-samples` | Find, audition, adapt and credit recordings. |
+| `strudel-mix` | Diagnose and balance a mix from stems and phrase measurements. |
+| `strudel-mastering` | Finish the master bus: EQ, compression, width, limiting. |
+| `strudel-listen` | Hear actual audio and compare revisions at matched levels. |
+| `strudel-reference` | Study a reference recording before composing. |
+
+## Install
+
+For a local song folder, choose **Create AGENTS.md** when connecting it in the studio, or copy [AGENTS.md](AGENTS.md) into the folder if it has no instructions yet. Installing skills is a separate, optional step.
+
+Copy the folders in `skills/` into your agent's skills directory, for example `~/.claude/skills/` or `~/.codex/skills/`, then start a new session and ask for `strudel-producer`. Agents without skill support can read `skills/strudel-producer/SKILL.md` directly.
+
+Some skills include optional scripts. Listening clips use Python 3, ffmpeg and ffprobe; phrase analysis adds NumPy and SciPy; the score checker uses Node and runs the song, so only point it at code you trust. Read scripts before running them.
+
+## Contributing
+
+This repository is published from the 128.computer monorepo. Open a pull request here and a bot imports it there for review, keeping you as the author. When it's merged, the next release brings it back here and the bot closes your pull request.
+
+## Licence
+
+[GPL-3.0-or-later](LICENSE).
