@@ -6,7 +6,11 @@ Agent skills for making music in [128.computer](https://128.computer), the free 
 
 People can [set up an agent](https://128.computer/guide/agent). Give your agent [SKILL.md](https://128.computer/SKILL.md) and a musical idea. With these skills installed, use [Producer](skills/strudel-producer/SKILL.md) for a song or one specialist for a focused task.
 
-An agent with access to your music folder can write the first draft and open its setup link. A remote chat can use [128 Computer MCP](https://128.computer/guide/agent#remote-mcp). Call `get_started`, then `create_song` for a new browser song or `connect_studio` for an open one. No install or GitHub account is required to make music.
+An agent can work with 128 Computer in three simple ways:
+
+1. **Local folder (best experience — desktop app or terminal):** Open a local music folder in Claude Code, Codex or Cursor, write `<song>.js`, and open its `/local/<folder>/<song>#setup` link (or click **Open a folder…** in Chrome, Edge or Arc). Every save reloads live while you listen.
+2. **Web chat · Drop a `.js` file (zero setup):** In Claude or ChatGPT on the web, generate a complete Strudel `.js` file and drag it straight onto [128.computer](https://128.computer) (or use **New song → Paste code**).
+3. **Web chat · Live MCP (`https://128.computer/mcp`):** Add [128 Computer MCP](https://128.computer/guide/agent#remote-mcp) once in connector settings with no sign-in, then call `get_started` followed by `create_song` for a new browser song or `connect_studio` for an open one. No install or GitHub account is required to make music.
 
 | Skill | Use it to |
 |---|---|
