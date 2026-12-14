@@ -49,4 +49,4 @@ This repository is published from the 128.computer monorepo. Open a pull request
 
 ## Licence
 
-[GPL-3.0-or-later](LICENSE).
+[AGPL-3.0-or-later](LICENSE).
